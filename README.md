@@ -1,173 +1,150 @@
-# TailAdmin Next.js - Free Next.js Tailwind Admin Dashboard Template
+# COMPASS — Smart Composting Dashboard
 
-TailAdmin is a free and open-source admin dashboard template built on **Next.js and Tailwind CSS** providing developers with everything they need to create a feature-rich and data-driven: back-end, dashboard, or admin panel solution for any sort of web project.
+COMPASS (**Compost Process Automation and Sensor System**) is an IoT-based organic waste composting platform. The frontend provides a public product landing page and a web dashboard for viewing composting conditions collected by connected sensors.
 
-![TailAdmin - Next.js Dashboard Preview](./banner.png)
+The system is designed to help users monitor the composting process through real-time environmental readings, historical trends, and an AI-powered composting assistant.
 
-With TailAdmin Next.js, you get access to all the necessary dashboard UI components, elements, and pages required to build a high-quality and complete dashboard or admin panel. Whether you're building a dashboard or admin panel for a complex web application or a simple website. 
+## Key Features
 
-TailAdmin utilizes the powerful features of **Next.js 15** and common features of Next.js such as server-side rendering (SSR), static site generation (SSG), and seamless API route integration. Combined with the advancements of **React 19** and the robustness of **TypeScript**, TailAdmin is the perfect solution to help get your project up and running quickly.
+### Public Landing Page
+- Introduction to the COMPASS composting system.
+- Explanation of the platform's benefits and how the system works.
+- Frequently asked questions and calls to action.
 
-## Overview
+### Monitoring Dashboard
+- Displays the latest sensor readings:
+  - Temperature
+  - Humidity
+  - Gas measurement
+  - Carbon dioxide (CO₂)
+  - Composting duration
+  - Compost volume
+- Shows the latest data update time.
+- Displays changes in readings compared with the previous received data.
+- Provides an interactive statistics chart with selectable sensor metrics and recent historical readings.
 
-TailAdmin provides essential UI components and layouts for building feature-rich, data-driven admin dashboards and control panels. It's built on:
+### AI Composting Assistant
+- Chatbot popup embedded in the dashboard.
+- Dedicated chatbot page for asking questions related to composting.
 
-- Next.js 15.x
-- React 19
-- TypeScript
-- Tailwind CSS V4
+### User Interface
+- Sign-in and sign-up pages.
+- User profile page.
+- Responsive dashboard layout with sidebar navigation.
+- Light and dark theme support.
 
-### Quick Links
-- [✨ Visit Website](https://tailadmin.com)
-- [📄 Documentation](https://tailadmin.com/docs)
-- [⬇️ Download](https://tailadmin.com/download)
-- [🖌️ Figma Design File (Community Edition)](https://www.figma.com/community/file/1463141366275764364)
-- [⚡ Get PRO Version](https://tailadmin.com/pricing)
+## Technology Stack
 
-### Demos
-- [Free Version](https://nextjs-free-demo.tailadmin.com)
-- [Pro Version](https://nextjs-demo.tailadmin.com)
+| Technology | Purpose |
+| --- | --- |
+| [Next.js 15](https://nextjs.org/) | React framework and application routing |
+| [React 19](https://react.dev/) | User interface |
+| [TypeScript](https://www.typescriptlang.org/) | Type-safe application code |
+| [Tailwind CSS 4](https://tailwindcss.com/) | Styling and responsive layouts |
+| [ApexCharts](https://apexcharts.com/) | Sensor statistics visualization |
+| [Pusher JS](https://pusher.com/) | Receiving live sensor updates |
+| [FullCalendar](https://fullcalendar.io/) | Calendar UI components |
+| [Framer Motion](https://www.framer.com/motion/) | UI animation |
+| [Dify](https://dify.ai/) | Embedded AI chatbot interface |
 
-### Other Versions
-- [HTML Version](https://github.com/TailAdmin/tailadmin-free-tailwind-dashboard-template)
-- [React Version](https://github.com/TailAdmin/free-react-tailwind-admin-dashboard)
-- [Vue.js Version](https://github.com/TailAdmin/vue-tailwind-admin-dashboard)
-
-## Installation
+## Getting Started
 
 ### Prerequisites
-To get started with TailAdmin, ensure you have the following prerequisites installed and set up:
 
-- Node.js 18.x or later (recommended to use Node.js 20.x or later)
+- Node.js 18 or later (Node.js 20 or later recommended).
+- npm.
+- Access to the sensor data service and Pusher configuration for live dashboard data.
 
-### Cloning the Repository
-Clone the repository using the following command:
+### 1. Clone the repository
 
 ```bash
-git clone https://github.com/TailAdmin/free-nextjs-admin-dashboard.git
+git clone https://github.com/Herurafki/compass-frontend.git
+cd compass-frontend
 ```
 
-> Windows Users: place the repository near the root of your drive if you face issues while cloning.
+### 2. Install dependencies
 
-1. Install dependencies:
-    ```bash
-    npm install
-    # or
-    yarn install
-    ```
-    > Use `--legacy-peer-deps` flag if you face peer-dependency error during installation.
+```bash
+npm install
+```
 
-2. Start the development server:
-    ```bash
-    npm run dev
-    # or
-    yarn dev
-    ```
+### 3. Start the development server
 
-## Components
+```bash
+npm run dev
+```
 
-TailAdmin is a pre-designed starting point for building a web-based dashboard using Next.js and Tailwind CSS. The template includes:
+Open [http://localhost:5000](http://localhost:5000) in your browser.
 
-- Sophisticated and accessible sidebar
-- Data visualization components
-- Profile management and custom 404 page
-- Tables and Charts(Line and Bar)
-- Authentication forms and input elements
-- Alerts, Dropdowns, Modals, Buttons and more
-- Can't forget Dark Mode 🕶️
+The development script runs Next.js on port **5000**.
 
-All components are built with React and styled using Tailwind CSS for easy customization.
+### 4. Create a production build
 
-## Feature Comparison
+```bash
+npm run build
+npm run start
+```
 
-### Free Version
-- 1 Unique Dashboard
-- 30+ dashboard components
-- 50+ UI elements
-- Basic Figma design files
-- Community support
+## Sensor Data Integration
 
-### Pro Version
-- 5 Unique Dashboards: Analytics, Ecommerce, Marketing, CRM, Stocks (more coming soon)
-- 400+ dashboard components and UI elements
-- Complete Figma design file
-- Email support
+The dashboard currently retrieves sensor data from the following endpoint:
 
-To learn more about pro version features and pricing, visit our [pricing page](https://tailadmin.com/pricing).
+```text
+http://localhost:3000/raw/filtered
+```
 
-## Changelog
+Live updates are received through Pusher using the `sensor-channel` channel and the `new-data` event.
 
-### Version 2.0.2 - [March 25, 2025]
+The frontend expects sensor records with the following fields:
 
-- Upgraded to Next v15.2.3 for [CVE-2025-29927](https://nextjs.org/blog/cve-2025-29927) concerns
-- Included overrides vectormap for packages to prevent peer dependency errors during installation.
-- Migrated from react-flatpickr to flatpickr package for React 19 support
+| Field | Description |
+| --- | --- |
+| `temperature` | Compost temperature |
+| `humidity` | Compost moisture/humidity reading |
+| `gm` | Gas measurement |
+| `co2` | Carbon dioxide measurement |
+| `tm` | Composting duration in minutes |
+| `vol` | Compost volume in liters |
+| `timestamp` | Time the sensor record was captured |
 
-### Version 2.0.1 - [February 27, 2025]
+**Deployment note:** The sensor API URL, Pusher credentials, and Dify chatbot URL are currently defined directly in the source code. Update these integration settings to match your environment before deploying. In particular, replace local development URLs such as `localhost:3000` with the reachable sensor service address. Do not commit private credentials or secrets to the repository.
 
-#### Update Overview
+## Project Structure
 
-- Upgraded to Tailwind CSS v4 for better performance and efficiency.
-- Updated class usage to match the latest syntax and features.
-- Replaced deprecated class and optimized styles.
+```text
+compass-frontend/
+├── public/                  # Static assets
+├── src/
+│   ├── app/                 # Next.js App Router pages and layouts
+│   │   ├── (landing)/       # Public landing page
+│   │   ├── (admin)/         # Dashboard and authenticated-area pages
+│   │   └── (full-width-pages)/ # Sign-in, sign-up, and full-width pages
+│   ├── components/          # Reusable UI and feature components
+│   │   ├── auth/            # Authentication forms
+│   │   ├── chatbot/         # Chatbot popup
+│   │   ├── ecommerce/       # Sensor metrics and statistics chart
+│   │   └── user-profile/    # Profile components
+│   ├── context/             # Sidebar and theme contexts
+│   ├── data/                # Landing page content and FAQ data
+│   ├── layout/              # Dashboard header, sidebar, and layout
+│   └── types/               # Shared TypeScript types
+├── package.json
+└── next.config.ts
+```
 
-#### Next Steps
+## Available Scripts
 
-- Run npm install or yarn install to update dependencies.
-- Check for any style changes or compatibility issues.
-- Refer to the Tailwind CSS v4 [Migration Guide](https://tailwindcss.com/docs/upgrade-guide) on this release. if needed.
-- This update keeps the project up to date with the latest Tailwind improvements. 🚀
-
-### v2.0.0 (February 2025)
-A major update focused on Next.js 15 implementation and comprehensive redesign.
-
-#### Major Improvements
-- Complete redesign using Next.js 15 App Router and React Server Components
-- Enhanced user interface with Next.js-optimized components
-- Improved responsiveness and accessibility
-- New features including collapsible sidebar, chat screens, and calendar
-- Redesigned authentication using Next.js App Router and server actions
-- Updated data visualization using ApexCharts for React
-
-#### Breaking Changes
-
-- Migrated from Next.js 14 to Next.js 15
-- Chart components now use ApexCharts for React
-- Authentication flow updated to use Server Actions and middleware
-
-[Read more](https://tailadmin.com/docs/update-logs/nextjs) on this release.
-
-#### Breaking Changes
-- Migrated from Next.js 14 to Next.js 15
-- Chart components now use ApexCharts for React
-- Authentication flow updated to use Server Actions and middleware
-
-### v1.3.4 (July 01, 2024)
-- Fixed JSvectormap rendering issues
-
-### v1.3.3 (June 20, 2024)
-- Fixed build error related to Loader component
-
-### v1.3.2 (June 19, 2024)
-- Added ClickOutside component for dropdown menus
-- Refactored sidebar components
-- Updated Jsvectormap package
-
-### v1.3.1 (Feb 12, 2024)
-- Fixed layout naming consistency
-- Updated styles
-
-### v1.3.0 (Feb 05, 2024)
-- Upgraded to Next.js 14
-- Added Flatpickr integration
-- Improved form elements
-- Enhanced multiselect functionality
-- Added default layout component
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the development server on port 5000 |
+| `npm run build` | Build the application for production |
+| `npm run start` | Run the production server |
+| `npm run lint` | Run the configured lint command |
 
 ## License
 
-TailAdmin Next.js Free Version is released under the MIT License.
+This repository includes code based on the [TailAdmin Next.js Free Dashboard](https://github.com/TailAdmin/free-nextjs-admin-dashboard) template. Refer to the repository's [MIT License](./LICENSE) and the upstream project's license and attribution terms.
 
-## Support
+---
 
-If you find this project helpful, please consider giving it a star on GitHub. Your support helps us continue developing and maintaining this template.
+**COMPASS — Smart Composting for a Greener Tomorrow.**
