@@ -2,7 +2,7 @@
 
 import { ChevronLeftIcon } from "@/icons";
 import Link from "next/link";
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef, useState,Suspense } from "react";
 import { useRouter,useSearchParams } from "next/navigation";
 import Alert from "@/components/ui/alert/Alert";
 
@@ -242,4 +242,10 @@ useEffect(() => {
   );
 };
 
-export default VerifyCodeForm;
+export default function VerifyCodeFormPage() {
+  return (
+    <Suspense fallback={<div className="p-6 text-center">Loading...</div>}>
+      <VerifyCodeForm />
+    </Suspense>
+  );
+}
