@@ -17,7 +17,7 @@ export default function UserInfoCard() {
   useEffect(() => {
       const token = localStorage.getItem('token');
   
-      fetch('http://localhost:3000/api/auth/me', {
+      fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/auth/me`, {
         method: 'GET',
         headers: {
           Authorization: `Bearer ${token}`,

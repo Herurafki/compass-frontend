@@ -48,7 +48,7 @@ export const EcommerceMetrics = () => {
   useEffect(() => {
     const fetchInitialData = async () => {
       try {
-        const res = await fetch("http://localhost:3000/raw/filtered");
+        const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/raw/filtered`);
         const json: SensorData[] = await res.json();
         const latestData = json[0];
         setData(latestData);
