@@ -1,7 +1,7 @@
 import React, { ReactElement, cloneElement } from "react";
 
 interface SectionTitleProps {
-  children: ReactElement<any>; 
+  children: ReactElement<{ className?: string }>; 
 }
 
 const SectionTitle: React.FC<SectionTitleProps> = ({ children }) => {
